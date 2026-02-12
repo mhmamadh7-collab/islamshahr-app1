@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<link rel="manifest" href="manifest.json">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>ارزش قیمت منطقه ای اسلامشهر</title>
+    <style>
+        /* --- استایل‌ها (CSS) --- */
+        :root {
+            --primary-color: #00695c;
+            --secondary-color: #004d40;
+            --accent-color: #ffca28;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --border-radius: 8px;
+        }
+        body {
+            font-family: 'vazir fd', 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 10px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .copyright-text {
+            text-align: center;
+            font-size: 0.8em;
+            color: #777;
+            margin-bottom: 15px;
+            padding: 8px;
+            border: 1px dashed #ccc;
+            background-color: #fafafa;
+        }
+        h1, h2, h3 { color: var(--primary-color); text-align: center; }
+        h1 { margin-bottom: 10px; border-bottom: 2px solid var(--accent-color); padding-bottom: 10px; font-size: 1.2em; }
+        .tabs { display: flex; list-style: none; padding: 0; margin: 0 0 15px 0; border-bottom: 2px solid #ddd; overflow-x: auto; }
+        .tabs li { flex: 1; text-align: center; min-width: 80px; }
+        .tabs button {
+            background: none; border: none; padding: 10px 5px; font-size: 14px; cursor: pointer;
+            color: #666; font-weight: bold; transition: all 0.3s; width: 100%;
+        }
+        .tabs button.active { color: var(--primary-color); border-bottom: 3px solid var(--primary-color); background-color: #fff; }
+        .tab-content { display: none; animation: fadeIn 0.5s; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 15px; font-size: 12px; }
+        th, td { border: 1px solid #ddd; padding: 6px; text-align: right; vertical-align: top; }
+        th { background-color: var(--primary-color); color: white; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+        .form-group { margin-bottom: 10px; }
+        .form-group label { display: block; margin-bottom: 3px; font-weight: bold; font-size: 13px; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;
+            box-sizing: border-box; font-family: inherit;
+        }
+        .checkbox-group {
+            display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px;
+            background: #f9f9f9; padding: 8px; border-radius: 4px; border: 1px solid #eee;
+        }
+        .checkbox-group input { width: auto; margin-top: 4px; }
+        .full-width { grid-column: 1 / -1; }
+        .btn-select, .btn-next, .btn-calculate, .btn-print {
+            background-color: var(--primary-color); color: white; border: none; padding: 10px 20px;
+            border-radius: 4px; cursor: pointer; font-size: 14px; display: block; margin: 10px auto; width: 100%;
+        }
+        .btn-calculate { background-color: #2e7d32; font-size: 16px; padding: 12px; }
+        .btn-print { background-color: #333; display: none; }
+        .summary-box { background: #fff3e0; padding: 10px; border-radius: 4px; border-right: 4px solid #ff9800; margin-bottom: 15px; }
+        .result-box {
+            background: #e8f5e9; padding: 15px; border-radius: 4px; border: 2px solid #2e7d32;
+            margin-top: 15px; text-align: center;
+        }
+        .result-row { display: flex; justify-content: space-between; margin-bottom: 8px; border-bottom: 1px dashed #ccc; padding-bottom: 5px; font-size: 13px; }
+        .hidden { display: none !important; }
+        .install-btn {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            background-color: var(--accent-color); color: #000; padding: 12px 24px;
+            border-radius: 25px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); font-weight: bold;
+            cursor: pointer; z-index: 1000; display: none; border: none;
+        }
+        @media print {
+            body { background-color: white; padding: 0; margin: 0; }
+            .container { box-shadow: none; max-width: 100%; padding: 0; border: none; }
+            .tabs, .btn-next, .btn-calculate, .btn-print, .install-btn, .copyright-text, h1, #tab1, #tab2, #tab3 { display: none !important; }
+            #tab4 { display: block !important; }
+            .print-header { display: block !important; text-align: center; border-bottom: 2px solid #000; margin-bottom: 20px; }
+            .print-file-number { position: absolute; left: 0; top: 0; font-weight: bold; }
+            .signature-section { margin-top: 50px; text-align: center; font-weight: bold; border-top: 1px solid #000; padding-top: 10px; display: block !important; }
+        }
+        .print-header, .signature-section { display: none; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="copyright-text">حق نشر متعلق است به محمد حیدری</div>
+    <div class="print-header">
+        <div class="print-file-number">شماره پرونده: <span id="print-parvandeh-display"></span></div>
+        <div class="print-title">نتیجه محاسبه ارزش منطقه ای</div>
+    </div>
+    <h1 class="screen-only">ارزش قیمت منطقه ای اسلامشهر</h1>
+    <ul class="tabs">
+        <li><button class="active" onclick="openTab(event, 'tab1')">۱. انتخاب محدوده</button></li>
+        <li><button onclick="openTab(event, 'tab2')">۲. اطلاعات عرصه</button></li>
+        <li><button onclick="openTab(event, 'tab3')">۳. اطلاعات اعیانی</button></li>
+        <li><button onclick="openTab(event, 'tab4')">۴. تایید و محاسبه</button></li>
+    </ul>
+    <!-- تب ۱ -->
+    <div id="tab1" class="tab-content active">
+        <h2>انتخاب بلوک</h2>
+        <div class="form-group">
+            <label>جستجو:</label>
+            <input type="text" id="block-search" placeholder="جستجو..." onkeyup="filterBlocks()">
+        </div>
+        <div style="overflow-x: auto;">
+            <table id="blocks-table"><thead><tr><th>شماره</th><th>محدوده</th><th>قیمت پایه</th><th>انتخاب</th></tr></thead><tbody></tbody></table>
+        </div>
+    </div>
+    <!-- تب ۲ -->
+    <div id="tab2" class="tab-content">
+        <h2>اطلاعات عرصه</h2>
+        <div id="selected-block-display" class="summary-box hidden"></div>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>نوع کاربری:</label>
+                <select id="arz-karbari">
+                    <option value="residential">مسکونی</option>
+                    <option value="commercial">تجاری</option>
+                    <option value="administrative">اداری</option>
+                    <option value="service">خدماتی</option>
+                    <option value="industrial">صنعتی</option>
+                    <option value="agricultural_irrigated">کشاورزی (آبی)</option>
+                    <option value="agricultural_dry">کشاورزی (دیمی)</option>
+                    <option value="other">سایر</option>
+                </select>
+            </div>
+            <div class="form-group"><label>مساحت (متر):</label><input type="number" id="arz-masahat"></div>
+            <div class="form-group"><label>عرض معبر (متر):</label><input type="number" id="arz-arz" value="12"></div>
+            <div class="form-group"><label>پلاک ثبتی:</label><input type="number" id="arz-pelak"></div>
+            <div class="form-group full-width"><label>آدرس:</label><input type="text" id="arz-address"></div>
+            <div class="form-group full-width checkbox-group"><input type="checkbox" id="arz-no-moaber"><label>فاقد معبر مستقل (۶۰٪)</label></div>
+            <div class="form-group full-width checkbox-group"><input type="checkbox" id="arz-no-value"><label>در حریم قانونی (۷۰٪)</label></div>
+            <div class="form-group full-width checkbox-group"><input type="checkbox" id="arz-hadi"><label>طرح هادی روستا (۳۰٪)</label></div>
+        </div>
+        <button class="btn-next" onclick="goToTab('tab3')">مرحله بعد</button>
+    </div>
+    <!-- تب ۳ -->
+    <div id="tab3" class="tab-content">
+        <h2>اطلاعات اعیانی</h2>
+        <div class="form-group">
+            <label>دارای اعیان؟</label>
+            <select id="has-ayani" onchange="toggleAyaniForm()">
+                <option value="no">خیر</option>
+                <option value="yes">بله</option>
+            </select>
+        </div>
+        <div id="ayani-form-container" class="hidden">
+            <div class="form-grid">
+                <div class="form-group"><label>نوع کاربری:</label><select id="ayani-karbari"><option value="residential">مسکونی</option><option value="commercial">تجاری</option><option value="administrative">اداری</option><option value="industrial_workshop">صنعتی</option><option value="agricultural">کشاورزی</option></select></div>
+                <div class="form-group"><label>نوع سازه:</label><select id="ayani-saze"><option value="concrete">بتنی</option><option value="steel">فلزی</option></select></div>
+                <div class="form-group"><label>زیربنا:</label><input type="number" id="ayani-zirbana"></div>
+                <div class="form-group"><label>قدمت (سال):</label><select id="ayani-ghadamat"></select></div>
+                <div class="form-group"><label>طبقه:</label><input type="number" id="ayani-tabaghe" value="0"></div>
+                <div class="form-group"><label>مرحله ساخت:</label><select id="ayani-stage"><option value="100">اتمام</option><option value="80">نازک کاری</option><option value="50">سفت کاری</option><option value="30">اسکلت</option><option value="10">فونداسیون</option></select></div>
+                <div class="form-group full-width checkbox-group"><input type="checkbox" id="ayani-renovated-old"><label>نوساز در بافت فرسوده</label></div>
+                <div class="form-group full-width checkbox-group"><input type="checkbox" id="ayani-gov-support"><label>حمایت دولتی</label></div>
+            </div>
+        </div>
+        <button class="btn-next" onclick="goToTab('tab4')">مرحله بعد</button>
+    </div>
+    <!-- تب ۴ -->
+    <div id="tab4" class="tab-content">
+        <h2>تایید نهایی</h2>
+        <div id="final-summary" class="summary-box"></div>
+        <div class="form-group">
+            <label>نرخ دادرسی (%):</label>
+            <input type="number" id="dadrasi-rate" value="2.5" style="width: 80px;">
+        </div>
+        <button class="btn-calculate" onclick="calculateValue()">محاسبه نهایی</button>
+        <div id="calculation-result"></div>
+        <button id="btn-print-action" class="btn-print" onclick="window.print()">چاپ</button>
+    </div>
+</div>
+<button id="installBtn" class="install-btn" onclick="installApp()">نصب برنامه روی گوشی</button>
+<script>
+    // --- داده‌ها و منطق برنامه ---
+    const blocksData = [
+        {id:'101', title:'بلوک ۱۰۱', desc:'محدوده امامزاده عیسی', prices:{residential:3000000, commercial:5500000, administrative:4400000}},
+        {id:'102', title:'بلوک ۱۰۲', desc:'محدوده واوان', prices:{residential:3600000, commercial:6250000, administrative:4400000}},
+        {id:'103', title:'بلوک ۱۰۳', desc:'ده عباس، کرک', prices:{residential:3000000, commercial:5500000, administrative:4400000}},
+        {id:'104', title:'بلوک ۱۰۴', desc:'شهرک امام حسین', prices:{residential:2300000, commercial:3800000, administrative:3000000}},
+        {id:'105', title:'بلوک ۱۰۵', desc:'تختی، نواب', prices:{residential:4400000, commercial:7800000, administrative:5700000}},
+        {id:'106', title:'بلوک ۱۰۶', desc:'مهدیه، محمدیه', prices:{residential:5700000, commercial:9500000, administrative:6300000}},
+        {id:'107', title:'بلوک ۱۰۷', desc:'سعیدیه، قائمیه', prices:{residential:5700000, commercial:9500000, administrative:6300000}},
+        {id:'108', title:'بلوک ۱۰۸', desc:'باغ فیض، صیاد', prices:{residential:7800000, commercial:19000000, administrative:11600000}},
+        {id:'109', title:'بلوک ۱۰۹', desc:'مصطفی خمینی', prices:{residential:5100000, commercial:7800000, administrative:5700000}},
+        {id:'110', title:'بلوک ۱۱۰', desc:'زرافشان، تختی', prices:{residential:5700000, commercial:10500000, administrative:7200000}},
+        {id:'201', title:'بلوک ۲۰۱', desc:'شاتره، نمایشگاه', prices:{residential:3000000, commercial:6700000, administrative:4400000}},
+        {id:'202', title:'بلوک ۲۰۲', desc:'بهرام آباد', prices:{residential:3800000, commercial:7800000, administrative:4400000}},
+        {id:'203', title:'بلوک ۲۰۳', desc:'شمس آباد', prices:{residential:3000000, commercial:5500000, administrative:3600000}},
+        {id:'204', title:'بلوک ۲۰۴', desc:'احمد آباد', prices:{residential:3000000, commercial:5500000, administrative:4400000}},
+        {id:'205', title:'بلوک ۲۰۵', desc:'رضی آباد', prices:{residential:3600000, commercial:6300000, administrative:4400000}},
+        {id:'206', title:'بلوک ۲۰۶', desc:'خیابان المهدی', prices:{residential:6300000, commercial:10500000, administrative:5700000}},
+        {id:'207', title:'بلوک ۲۰۷', desc:'خیابان کاشانی', prices:{residential:6300000, commercial:11500000, administrative:7200000}},
+        {id:'208', title:'بلوک ۲۰۸', desc:'خیابان مطهری', prices:{residential:5700000, commercial:8600000, administrative:6300000}},
+        {id:'209', title:'بلوک ۲۰۹', desc:'شهرک لاله', prices:{residential:4400000, commercial:6700000, administrative:5100000}},
+        {id:'301', title:'بلوک ۳۰۱', desc:'شهرک صنعتی', prices:{residential:6300000, commercial:23500000, administrative:9200000}},
+        {id:'302', title:'بلوک ۳۰۲', desc:'شهرک صنعتی', prices:{residential:5100000, commercial:12700000, administrative:6100000}}
+    ];
+    let selectedBlock = null;
+    function toPersianNum(n) { return n.toString().replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]); }
+    function formatMoney(n) { return toPersianNum(Math.round(n).toLocaleString()); }
+    function openTab(e, n) {
+        if((n==='tab2'||n==='tab3'||n==='tab4')&&!selectedBlock){ alert("ابتدا بلوک را انتخاب کنید"); return; }
+        document.querySelectorAll('.tab-content').forEach(d=>d.classList.remove('active'));
+        document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+        document.getElementById(n).classList.add('active');
+        e.currentTarget.classList.add('active');
+        if(n==='tab4') generateSummary();
+    }
+    function goToTab(id) {
+        const btns = document.querySelectorAll('.tabs button');
+        const map = {'tab2':1,'tab3':2,'tab4':3};
+        if(map[id]!==undefined) btns[map[id]].click();
+    }
+    function renderBlocks(data) {
+        const tb = document.querySelector('#blocks-table tbody');
+        tb.innerHTML = '';
+        data.forEach(b => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${b.id}</td><td>${b.title}<br><small>${b.desc}</small></td><td>${formatMoney(b.prices.residential)}</td><td><button class="btn-select" onclick="selectBlock('${b.id}')">انتخاب</button></td>`;
+            tb.appendChild(tr);
+        });
+    }
+    function filterBlocks() {
+        const q = document.getElementById('block-search').value.toLowerCase();
+        renderBlocks(blocksData.filter(b => b.title.toLowerCase().includes(q) || b.desc.toLowerCase().includes(q)));
+    }
+    function selectBlock(id) {
+        selectedBlock = blocksData.find(b => b.id === id);
+        document.getElementById('selected-block-display').classList.remove('hidden');
+        document.getElementById('selected-block-display').innerHTML = `<strong>بلوک:</strong> ${selectedBlock.title}`;
+        goToTab('tab2');
+    }
+    function toggleAyaniForm() {
+        const v = document.getElementById('has-ayani').value;
+        document.getElementById('ayani-form-container').classList.toggle('hidden', v === 'no');
+    }
+    // پر کردن قدمت
+    const gSel = document.getElementById('ayani-ghadamat');
+    for(let i=1;i<=99;i++){ const o=document.createElement('option'); o.value=i; o.innerText=toPersianNum(i); gSel.appendChild(o); }
+    function generateSummary() {
+        const h = document.getElementById('final-summary');
+        h.innerHTML = `<p><strong>بلوک:</strong> ${selectedBlock.title}</p>
+        <p><strong>کاربری:</strong> ${document.getElementById('arz-karbari').options[document.getElementById('arz-karbari').selectedIndex].text}</p>
+        <p><strong>مساحت:</strong> ${toPersianNum(document.getElementById('arz-masahat').value)} متر</p>
+        <p><strong>اعیان:</strong> ${document.getElementById('has-ayani').value==='yes'?'دارد':'ندارد'}</p>`;
+    }
+    function calculateValue() {
+        // دریافت مقادیر
+        const k = document.getElementById('arz-karbari').value;
+        const m = parseFloat(document.getElementById('arz-masahat').value)||0;
+        const w = parseFloat(document.getElementById('arz-arz').value)||0;
+        if(!selectedBlock || m===0) return alert("اطلاعات ناقص است");
+        let base = selectedBlock.prices[k] || selectedBlock.prices.residential;
+        let coef = 1.0;
+        if(k==='service') coef=0.7; else if(k==='industrial') coef=0.6; else if(k==='agricultural_irrigated') coef=0.4; else if(k==='agricultural_dry') coef=0.3; else if(k==='other') coef=0.4;
+        
+        // اصلاح شده: استفاده از * به جای _
+        let arzVal = base * coef * m;
+        
+        // عرض معبر
+        let wd = w - 12;
+        if(wd!==0) {
+            let pct = (k==='commercial')?0.05:0.03;
+            let lim = (k==='residential')?20:30;
+            let eff = (wd>0 && w>lim)?lim-12:wd;
+            // اصلاح شده
+            arzVal *= (1 + (eff * pct));
+        }
+        if(document.getElementById('arz-no-moaber').checked) arzVal*=0.6;
+        if(document.getElementById('arz-hadi').checked) arzVal*=0.3;
+        else if(document.getElementById('arz-no-value').checked) arzVal*=0.7;
+        
+        let ayaniVal = 0;
+        if(document.getElementById('has-ayani').value==='yes') {
+            const ak = document.getElementById('ayani-karbari').value;
+            const as = document.getElementById('ayani-saze').value;
+            let bPrice = (ak==='commercial')?(as==='concrete'?2300000:1330000):(ak==='residential'||ak==='administrative')?(as==='concrete'?1600000:670000):(ak==='industrial_workshop')?(as==='concrete'?1150000:475000):(as==='concrete'?670000:290000);
+            let pArz = (base*coef);
+            if(document.getElementById('arz-no-moaber').checked) pArz*=0.6;
+            if(document.getElementById('arz-hadi').checked) pArz*=0.3; else if(document.getElementById('arz-no-value').checked) pArz*=0.7;
+            // اصلاح شده
+            let fPrice = bPrice + (pArz*0.3);
+            const fl = parseInt(document.getElementById('ayani-tabaghe').value)||0;
+            // اصلاح شده
+            if((ak==='residential'||ak==='administrative') && fl>5) fPrice *= (1+(fl-5)*0.015);
+            // اصلاح شده
+            else if(ak==='commercial' && fl!==0) fPrice *= Math.max(0.7, 1-(Math.abs(fl)*0.1));
+            const ag = parseInt(document.getElementById('ayani-ghadamat').value)||0;
+            // اصلاح شده
+            if(ag>0) fPrice *= Math.max(0.6, 1-(ag*0.02));
+            const z = parseFloat(document.getElementById('ayani-zirbana').value)||0;
+            const st = parseInt(document.getElementById('ayani-stage').value)||100;
+            // اصلاح شده
+            ayaniVal = (fPrice * z) * (st/100);
+            if(document.getElementById('ayani-renovated-old').checked) ayaniVal*=0.5;
+            if(document.getElementById('ayani-gov-support').checked) ayaniVal*=0.5;
+        }
+        const total = arzVal + ayaniVal;
+        const rate = parseFloat(document.getElementById('dadrasi-rate').value)||0;
+        const cost = total * (rate/100);
+        document.getElementById('calculation-result').innerHTML = `
+        <div class="result-box">
+            <div class="result-row"><span>ارزش عرصه:</span><span>${formatMoney(arzVal)}</span></div>
+            <div class="result-row"><span>ارزش اعیانی:</span><span>${formatMoney(ayaniVal)}</span></div>
+            <div class="result-row"><span>جمع کل:</span><span>${formatMoney(total)}</span></div>
+            <div class="result-row" style="background:#fff8e1;border:1px solid #ffe0b2;padding:5px;margin-top:10px;">
+                <span>هزینه دادرسی (${rate}%):</span><span style="font-weight:bold;color:#d32f2f;">${formatMoney(cost)}</span>
+            </div>
+        </div>
+        <div class="signature-section">مدیر دفتر شعبه ———- حقوقی /صلح دادگستری شهرستان اسلامشهر</div>
+        <div class="copyright-text">حق نشر متعلق است به محمد حیدری</div>
+        <div class="signature-section">نرم افزار محاسبه ارزش قیمت منطقه ای - محمدحیدری دی ماه ۱۴۰۴</div>
+        `;
+        document.getElementById('btn-print-action').style.display = 'block';
+    }
+    // منطق نصب روی صفحه اصلی (PWA)
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        document.getElementById('installBtn').style.display = 'block';
+    });
+    function installApp() {
+        if(deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then((choiceResult) => {
+                if (choiceResult.outcome === 'accepted') document.getElementById('installBtn').style.display = 'none';
+                deferredPrompt = null;
+            });
+        }
+    }
+    renderBlocks(blocksData);
+    // --- ثبت Service Worker برای PWA ---
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js')
+                .then(registration => {
+                    console.log('ServiceWorker ثبت شد: ', registration);
+                })
+                .catch(registrationError => {
+                    console.log('ثبت ServiceWorker شکست خورد: ', registrationError);
+                });
+        });
+    }
+</script>
+</body>
+</html>
